@@ -1,0 +1,238 @@
+:root {
+  color-scheme: light;
+  font-family: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #18232f;
+  background:
+    radial-gradient(circle at top left, rgba(255, 209, 102, 0.34), transparent 32%),
+    radial-gradient(circle at top right, rgba(8, 145, 178, 0.16), transparent 28%),
+    linear-gradient(180deg, #f7f3ea 0%, #f5f8fb 48%, #eef3f7 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.hero {
+  padding: 44px;
+  border: 1px solid rgba(24, 35, 47, 0.08);
+  border-radius: 32px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(247, 250, 252, 0.88)),
+    linear-gradient(135deg, rgba(255, 209, 102, 0.08), rgba(8, 145, 178, 0.06));
+  box-shadow: 0 24px 60px rgba(23, 40, 58, 0.08);
+}
+
+.hero-kicker {
+  margin: 0 0 10px;
+  color: #8b5e34;
+  font-size: 0.86rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 0.96;
+}
+
+.hero-copy {
+  max-width: 680px;
+  margin: 18px 0 0;
+  color: #485a6a;
+  font-size: 1.02rem;
+}
+
+.search-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(24, 35, 47, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.search-input:focus {
+  border-color: rgba(8, 145, 178, 0.6);
+  box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.12);
+}
+
+.search-button {
+  padding: 0 22px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #bb6c25, #8f3f1f);
+  color: #fffaf1;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 18px 30px rgba(143, 63, 31, 0.18);
+}
+
+.search-button:hover {
+  transform: translateY(-1px);
+}
+
+.search-button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.results-panel {
+  margin-top: 28px;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(24, 35, 47, 0.08);
+  box-shadow: 0 18px 42px rgba(23, 40, 58, 0.06);
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+.section-label {
+  margin: 0 0 6px;
+  color: #8b5e34;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.results-header h2 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: 1.9rem;
+}
+
+.search-meta {
+  display: flex;
+  gap: 12px;
+  color: #607284;
+  font-size: 0.92rem;
+}
+
+.state-box,
+.error-box {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.state-box {
+  background: rgba(8, 145, 178, 0.08);
+  color: #1c5561;
+}
+
+.error-box {
+  background: rgba(179, 56, 35, 0.08);
+  color: #8a2919;
+}
+
+.result-card {
+  padding: 18px 0 22px;
+  border-top: 1px solid rgba(24, 35, 47, 0.08);
+}
+
+.result-card:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  color: #6a7987;
+  font-size: 0.86rem;
+}
+
+.result-title {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 1.28rem;
+  line-height: 1.32;
+  color: #0d3042;
+}
+
+.result-title:hover {
+  color: #8f3f1f;
+}
+
+.result-summary {
+  margin: 10px 0 0;
+  color: #334452;
+}
+
+.result-url {
+  margin: 10px 0 0;
+  color: #0b7285;
+  font-size: 0.88rem;
+  word-break: break-all;
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 20px, 720px);
+    padding: 20px 0 44px;
+  }
+
+  .hero,
+  .results-panel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .search-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .search-button {
+    height: 52px;
+  }
+
+  .results-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,32 @@
+http:
+  addr: ":9941"
+
+elasticsearch:
+  addresses:
+    - "http://localhost:9200"
+  index_name: "news_documents"
+
+crawl:
+  seeds_file: "./configs/seeds.yaml"
+  user_agent: "NewsSearchBot/0.1"
+  request_timeout_seconds: 20
+  concurrency: 10
+  max_pages_per_run: 1000
+  interval_seconds: 300
+  recrawl_after_seconds: 86400
+  allowed_hosts: []
+  scheduler:
+    host_recent_window_seconds: 600
+    hot_host_threshold: 5
+    hot_host_penalty: 2
+    new_host_bonus: 5
+    max_host_inflight: 1
+
+search:
+  default_size: 10
+
+rank:
+  damping_factor: 0.85
+  iterations: 20
+  graph_page_size: 500
+  interval_seconds: 600
